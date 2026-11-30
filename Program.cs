@@ -49,6 +49,18 @@ namespace Syslog_Project
                         break;
 
                     case 2: // Start TCP Listener.
+                        if (!tcp_listener.Running)
+                        {
+                            tcp_listener.Start_Listener();
+                            Console.WriteLine($"{tcp_listener.Listener_Type} Listener started.");
+                            Console.ReadLine();
+                        }
+                        else
+                        {
+                            tcp_listener.Stop_Listener();
+                            Console.WriteLine($"{tcp_listener.Listener_Type} Listener stopped.");
+                            Console.ReadLine();
+                        }
                         break;
 
                     case 3: // Display UDP Messages.
@@ -60,6 +72,11 @@ namespace Syslog_Project
                         break;
 
                     case 4: // Display TCP  Messages.
+                        foreach (var message in tcp_listener.Messages) //This is temporary.
+                        {
+                            Console.WriteLine(message.type);
+                        }
+                        Console.ReadLine();
                         break;
 
                     case 5: // Toggle Real-Time Live Feed (UDP).

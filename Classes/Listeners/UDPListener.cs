@@ -38,7 +38,7 @@ namespace Syslog_Project.Classes.Listeners
             {
                 byte[] receiveBytes = (await receivingUdpClient.ReceiveAsync()).Buffer; //Have this task wait for next message.
                 string returnData = Encoding.ASCII.GetString(receiveBytes); //Decode the bytes to a string.
-                messages.Add(new Message(this.listener_type, returnData, valid_types));
+                messages.Add(new Message(this.listener_type, returnData, this.valid_types));
             }
 
             Console.WriteLine($"Stopping {listener_type} listener.");
