@@ -108,6 +108,15 @@ namespace Syslog_Project.Classes.Listeners
             return messages_from_file;
         }
 
+        public void delete_messages()
+        {
+            if (File.Exists(this.message_write_path))
+            {
+                File.Delete(this.message_write_path);
+            }
+            messages = new List<Message>();
+        }
+
         public void display_messages(string p_format, string[] p_severity_name, int[] p_severity_colour)
         {
             for (int i = 0; i < this.Messages.Count; i++)
