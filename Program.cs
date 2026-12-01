@@ -64,19 +64,39 @@ namespace Syslog_Project
                         break;
 
                     case 3: // Display UDP Messages.
-                        foreach (var message in udp_listener.Messages) //This is temporary.
+                        if (udp_listener.Messages.Count > 0)
                         {
-                            Console.WriteLine(message.type);
+                            udp_listener.display_messages(config.Format, config.Severity_Name, config.Severity_Colour);
+                            if (Inputter.input_int("\nWould you like to write any new messages to a file?\n1. Yes\n2. No\nChoice: ", 1, 2) == 1)
+                            {
+                                udp_listener.write_messages();
+                                Console.WriteLine("Messages written.\nPress enter to continue...");
+                                Console.ReadLine();
+                            }
                         }
-                        Console.ReadLine();
+                        else
+                        {
+                            Console.WriteLine("There are no messages of this type...\nPress enter to continue...");
+                            Console.ReadLine();
+                        }
                         break;
 
                     case 4: // Display TCP  Messages.
-                        foreach (var message in tcp_listener.Messages) //This is temporary.
+                        if (tcp_listener.Messages.Count > 0)
                         {
-                            Console.WriteLine(message.type);
+                            tcp_listener.display_messages(config.Format, config.Severity_Name, config.Severity_Colour);
+                            if (Inputter.input_int("\nWould you like to write any new messages to a file?\n1. Yes\n2. No\nChoice: ", 1, 2) == 1)
+                            {
+                                tcp_listener.write_messages();
+                                Console.WriteLine("Messages written.\nPress enter to continue...");
+                                Console.ReadLine();
+                            }
                         }
-                        Console.ReadLine();
+                        else
+                        {
+                            Console.WriteLine("There are no messages of this type...\nPress enter to continue...");
+                            Console.ReadLine();
+                        }
                         break;
 
                     case 5: // Toggle Real-Time Live Feed (UDP).

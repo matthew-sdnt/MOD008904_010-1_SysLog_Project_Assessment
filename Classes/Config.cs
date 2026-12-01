@@ -16,6 +16,7 @@ namespace Syslog_Project.Classes
         private int port = 514;
         private string[] severity_name = new string[8] { "Emergency", "Alert", "Critical", "Error", "Warning", "Notice", "Information", "Debug" };
         private int[] severity_colour = new int[8] { 12, 12, 12, 6, 14, 9, 10, 7 };
+        private string format = "Type: {0}, Priority: {1}, Severity: {2}, Facility: {3}";
 
         //Properties
         public string Ip_Address
@@ -57,6 +58,11 @@ namespace Syslog_Project.Classes
             get { return this.severity_colour; }
             set { this.severity_colour = value; }
         }
+        public string Format
+        {
+            get { return this.format; }
+            set { this.format = value; }
+        }
 
         //Constructor
         public Config()
@@ -75,7 +81,8 @@ namespace Syslog_Project.Classes
 
             if (!File.Exists(file_name))
             {
-                Console.WriteLine("No config exists, making the config...");
+                Console.WriteLine("No config exists, making the config...\nPress enter to continue...");
+                Console.ReadLine();
                 Config default_config = new Config(file_name);
                 try
                 {
@@ -84,9 +91,11 @@ namespace Syslog_Project.Classes
                 }
                 catch
                 {
-                    Console.WriteLine("Could not write config, returning a default config.");
+                    Console.WriteLine("Could not write config, returning a default config.\nPress enter to continue...");
+                    Console.ReadLine();
                     return default_config;
                 }
+                Console.Clear();
             }
 
             string jsonString = File.ReadAllText(file_name);

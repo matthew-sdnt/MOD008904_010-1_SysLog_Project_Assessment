@@ -58,7 +58,7 @@ namespace Syslog_Project.Classes.Listeners
                     Console.ReadLine();
                 }
 
-                messages.Add(new Message(this.listener_type, message, valid_types));
+                messages.Add(new Message(this.listener_type, message, this.valid_types));
             }
 
             Console.WriteLine($"Stopping {listener_type} listener.");
