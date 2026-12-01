@@ -62,16 +62,16 @@ namespace Syslog_Project.Classes
         public Config()
         {
 
-        } //This constructor exists to be used when deserializing the json.
+        } //This constructor exists to be used when deserializing the json as JsonSerializer requires a clean constructor available for deserialization.
         private Config(string p_file_name)
         {
             this.file_name = p_file_name;
         }
 
         //Behaviours
-        public static Config get_config()
+        public static Config get_config(string p_file_name)
         {
-            string file_name = "config.json";
+            string file_name = p_file_name;
 
             if (!File.Exists(file_name))
             {
@@ -90,12 +90,14 @@ namespace Syslog_Project.Classes
             }
 
             string jsonString = File.ReadAllText(file_name);
-            return JsonSerializer.Deserialize<Config>(jsonString);
+            JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true, ReadCommentHandling = JsonCommentHandling.Skip };
+
+            return JsonSerializer.Deserialize<Config>(jsonString, options);
         }
 
         public void write_config()
         {
-            JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
+            JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true, ReadCommentHandling = JsonCommentHandling.Skip };
             string json_string = JsonSerializer.Serialize(this, options);
             File.WriteAllText(this.file_name, json_string);
         }

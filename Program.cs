@@ -12,7 +12,7 @@ namespace Syslog_Project
             int menu_choice;
             int colour_choice;
             ConsoleColor[] colours = Enum.GetValues<ConsoleColor>();
-            Config config = Config.get_config();
+            Config config = Config.get_config("config.json");
             UDPListener udp_listener = new UDPListener("UDP", config.Ip_Address, config.Port);
             TCPListener tcp_listener = new TCPListener("TCP", config.Ip_Address, config.Port);
 
