@@ -18,6 +18,7 @@ namespace Syslog_Project.Classes.Listeners
         {
             string message;
             running = true;
+            to_rerun = false;
 
             try
             {

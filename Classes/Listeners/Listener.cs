@@ -15,6 +15,7 @@ namespace Syslog_Project.Classes.Listeners
         protected int port;
         protected List<Message> messages = new List<Message>(); //A list of the messages this listener has recieved
         protected bool running;
+        protected bool to_rerun;
         protected string start_stop = "Start";
 
         //Properties
@@ -33,6 +34,11 @@ namespace Syslog_Project.Classes.Listeners
         public string Start_Stop
         {
             get { return this.start_stop; }
+        }
+        public bool To_Rerun
+        {
+            get { return this.to_rerun; }
+            set { this.to_rerun = value; }
         }
         //Constructor
         protected Listener(string p_type, string p_ip_address, int p_port)

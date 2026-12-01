@@ -9,7 +9,7 @@ namespace Syslog_Project
         {
             //MOD008904 010-1 SysLog Project Assessment
             //Variables
-            int menu_choice;
+            int menu_choice = 0;
             int colour_choice;
             ConsoleColor[] colours = Enum.GetValues<ConsoleColor>();
             Config config = Config.get_config("config.json");
@@ -91,14 +91,16 @@ namespace Syslog_Project
                             if (udp_listener.Running)
                             {
                                 udp_listener.Stop_Listener(); //Stop the listener.
+                                udp_listener.To_Rerun = true;
                                 Console.WriteLine($"{udp_listener.Listener_Type} Listener stopped.");
                             }
                             if (tcp_listener.Running)
                             {
                                 tcp_listener.Stop_Listener(); //Stop the listener.
+                                tcp_listener.To_Rerun = true;
                                 Console.WriteLine($"{tcp_listener.Listener_Type} Listener stopped.");
                             }
-                            Console.Write("This was done to prevent any errors while changing the config, you may restart these afterwards.\nPress enter to continue..."); //Explain why we have done this.
+                            Console.Write("This was done to prevent any errors while changing the config, these will be restarted after configuration.\nPress enter to continue..."); //Explain why we have done this.
                             Console.ReadLine();
                             Console.Clear();
                         }
@@ -144,7 +146,7 @@ namespace Syslog_Project
 
                                 colour_choice = Inputter.input_int("Choice: ", 1, colours.Length);
                                 Console.Clear();
-                                config.set_colour(menu_choice - 1, colour_choice - 1);
+                                config.set_config_colour(menu_choice - 1, colour_choice - 1);
 
                                 Console.Write("Press enter to continue...");
                                 Console.ReadLine();
@@ -154,8 +156,17 @@ namespace Syslog_Project
                                 Console.WriteLine("Error, invalid input.");
                                 break;
                         }
+                        menu_choice = 0;
                         udp_listener.recheck_config(config);
                         tcp_listener.recheck_config(config);
+                        if (udp_listener.To_Rerun)
+                        {
+                            udp_listener.Start_Listener();
+                        }
+                        if (tcp_listener.To_Rerun)
+                        {
+                            tcp_listener.Start_Listener();
+                        }
                         break;
 
                     case 8: // Exit case.

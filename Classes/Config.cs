@@ -102,7 +102,7 @@ namespace Syslog_Project.Classes
             File.WriteAllText(this.file_name, json_string);
         }
 
-        public void set_colour(int p_index, int p_colour)
+        public void set_config_colour(int p_index, int p_colour)
         {
             this.severity_colour[p_index] = p_colour;
             Console.WriteLine($"The {this.severity_name[p_index]} severity now has the colour of {(ConsoleColor) p_colour}.");

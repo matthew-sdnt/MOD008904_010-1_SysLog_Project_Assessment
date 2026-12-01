@@ -18,6 +18,7 @@ namespace Syslog_Project.Classes.Listeners
         public override async Task Start_Listener()
         {
             running = true;
+            to_rerun = false;
             IPEndPoint RemoteIpEndPoint = new IPEndPoint(IPAddress.Any, 0);
 
             try
