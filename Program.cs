@@ -67,34 +67,60 @@ namespace Syslog_Project
                         if (udp_listener.Messages.Count > 0)
                         {
                             udp_listener.display_messages(config.Format, config.Severity_Name, config.Severity_Colour);
-                            if (Inputter.input_int("\nWould you like to write any new messages to a file?\n1. Yes\n2. No\nChoice: ", 1, 2) == 1)
+                            menu_choice = Inputter.input_int("What would you like to do?\n1. Write all new messages of this type to a file.\n2. Delete all messages.\n3. Back\nChoice: ", 1, 3);
+                            switch (menu_choice)
                             {
-                                udp_listener.write_messages();
-                                Console.WriteLine("Messages written.\nPress enter to continue...");
-                                Console.ReadLine();
+                                case 1:
+                                    udp_listener.write_messages();
+                                    Console.Write("Messages written...\nPress enter to continue...");
+                                    Console.ReadLine();
+                                    break;
+                                case 2:
+                                    udp_listener.delete_messages();
+                                    Console.Write("Messages deleted...\nPress enter to continue..");
+                                    Console.ReadLine();
+                                    break;
+                                case 3:
+                                    Console.Write("Going back to main menu...\nPress enter to continue...");
+                                    Console.ReadLine();
+                                    break;
                             }
+                            menu_choice = 0;
                         }
                         else
                         {
-                            Console.WriteLine("There are no messages of this type...\nPress enter to continue...");
+                            Console.WriteLine("There are no messages of this type, no operations viable...\nPress enter to continue...");
                             Console.ReadLine();
                         }
                         break;
 
-                    case 4: // Display TCP  Messages.
+                    case 4: // Display TCP Messages.
                         if (tcp_listener.Messages.Count > 0)
                         {
                             tcp_listener.display_messages(config.Format, config.Severity_Name, config.Severity_Colour);
-                            if (Inputter.input_int("\nWould you like to write any new messages to a file?\n1. Yes\n2. No\nChoice: ", 1, 2) == 1)
+                            menu_choice = Inputter.input_int("What would you like to do?\n1. Write all new messages of this type to a file.\n2. Delete all messages.\n3. Back\nChoice: ", 1, 3);
+                            switch (menu_choice)
                             {
-                                tcp_listener.write_messages();
-                                Console.WriteLine("Messages written.\nPress enter to continue...");
-                                Console.ReadLine();
+                                case 1:
+                                    tcp_listener.write_messages();
+                                    Console.Write("Messages written...\nPress enter to continue...");
+                                    Console.ReadLine();
+                                    break;
+                                case 2:
+                                    tcp_listener.delete_messages();
+                                    Console.Write("Messages deleted...\nPress enter to continue..");
+                                    Console.ReadLine();
+                                    break;
+                                case 3:
+                                    Console.Write("Going back to main menu...\nPress enter to continue...");
+                                    Console.ReadLine();
+                                    break;
                             }
+                            menu_choice = 0;
                         }
                         else
                         {
-                            Console.WriteLine("There are no messages of this type...\nPress enter to continue...");
+                            Console.WriteLine("There are no messages of this type, no operations viable...\nPress enter to continue...");
                             Console.ReadLine();
                         }
                         break;

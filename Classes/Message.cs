@@ -12,6 +12,8 @@ namespace Syslog_Project.Classes
         private int priority_value;
         private int severity_value;
         private int facility;
+        private string ip_address_received_from;
+        private string date_received;
 
         //Properties
         public string Original
@@ -36,7 +38,7 @@ namespace Syslog_Project.Classes
         }
 
         //Constructor
-        public Message(string p_type, string p_content, List<string> p_valid_types)
+        public Message(string p_type, string p_content, List<string> p_valid_types, string p_ip_address)
         {
             this.original = p_content;
             if (p_valid_types.Contains(p_type))
@@ -46,6 +48,8 @@ namespace Syslog_Project.Classes
             this.priority_value = Get_Priority_Value();
             this.severity_value = Get_Severity_Value();
             this.facility = Get_Facility_Value();
+            this.ip_address_received_from = p_ip_address;
+            date_received = DateTime.Parse(Get_Date()).ToString("yyyyMMddHHmmssfff"); //Using milliseconds here as many messages can come through during one second.
         }
 
         private int Get_Priority_Value()
@@ -86,6 +90,21 @@ namespace Syslog_Project.Classes
         public string Get_Formatted(string p_format, string[] p_severity_name)
         {
             return string.Format(p_format, this.type, this.priority_value, p_severity_name[this.severity_value], this.severity_value, this.facility);
+        }
+        public string Get_Date()
+        {
+            return this.original.Split(' ')[1];
+        }
+        public void write_message()
+        {
+            if (!Directory.Exists("messages"))
+            {
+                Directory.CreateDirectory("messages");
+            }
+            StreamWriter stream = new StreamWriter($"messages\\{ip_address_received_from}_{date_received}.txt");
+            stream.WriteLine(this.original);
+            stream.Flush();
+            stream.Close();
         }
         public void set_to_current_message_colour(int[] p_severity_colour)
         {

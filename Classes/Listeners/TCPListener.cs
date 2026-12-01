@@ -16,6 +16,7 @@ namespace Syslog_Project.Classes.Listeners
 
         public override async Task Start_Listener()
         {
+            Message new_message;
             string message;
             running = true;
             to_rerun = false;
@@ -58,7 +59,9 @@ namespace Syslog_Project.Classes.Listeners
                     Console.ReadLine();
                 }
 
-                messages.Add(new Message(this.listener_type, message, this.valid_types));
+                new_message = new Message(this.listener_type, message, this.valid_types, (client.RemoteEndPoint as IPEndPoint).Address.ToString());
+                messages.Add(new_message);
+                new_message.write_message();
             }
 
             Console.WriteLine($"Stopping {listener_type} listener.");

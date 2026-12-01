@@ -55,7 +55,7 @@ namespace Syslog_Project.Classes.Listeners
             {
                 foreach (var message in this.read_messages())
                 {
-                    messages.Add(new Message(this.listener_type, message.Trim(), this.valid_types));
+                    messages.Add(new Message(this.listener_type, message.Trim(), this.valid_types, this.ip_address.Address.ToString()));
                 }
             }
         }

@@ -20,6 +20,7 @@ namespace Syslog_Project.Classes.Listeners
             running = true;
             to_rerun = false;
             IPEndPoint RemoteIpEndPoint = new IPEndPoint(IPAddress.Any, 0);
+            Message new_message;
 
             try
             {
@@ -37,9 +38,13 @@ namespace Syslog_Project.Classes.Listeners
 
             while (running)
             {
-                byte[] receiveBytes = (await receivingUdpClient.ReceiveAsync()).Buffer; //Have this task wait for next message.
+                var received = await receivingUdpClient.ReceiveAsync();
+                RemoteIpEndPoint = received.RemoteEndPoint;
+                byte[] receiveBytes = received.Buffer; //Have this task wait for next message.
                 string returnData = Encoding.ASCII.GetString(receiveBytes); //Decode the bytes to a string.
-                messages.Add(new Message(this.listener_type, returnData, this.valid_types));
+                new_message = new Message(this.listener_type, returnData, this.valid_types, RemoteIpEndPoint.Address.ToString());
+                messages.Add(new_message);
+                new_message.write_message();
             }
 
             Console.WriteLine($"Stopping {listener_type} listener.");
