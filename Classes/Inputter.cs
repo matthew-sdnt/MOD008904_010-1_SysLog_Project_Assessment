@@ -14,7 +14,9 @@ namespace Syslog_Project.Classes
             while (!int.TryParse(Console.ReadLine(), out num)) //Attempt to convert input to integer, storing if success.
             {
                 Console.Clear(); //Clears the console for neatness.
-                Console.WriteLine("Please input an integer."); //If the input cannot be converted to an integer.
+                Console.Write("Please input an integer...\nPress enter to continue..."); //If the input cannot be converted to an integer.
+                Console.ReadLine();
+                Console.Clear();
                 Console.Write(p_prompt);
             }
 
@@ -30,7 +32,10 @@ namespace Syslog_Project.Classes
                 num = input_int(p_prompt);
                 if (num < p_min || num > p_max) //Check if in range of p_min - p_max.
                 {
-                    Console.WriteLine($"Please give an input within the given range {p_min} - {p_max}.");
+                    Console.Clear();
+                    Console.Write($"Please give an input within the given range {p_min} - {p_max}...\nPress enter to continue...");
+                    Console.ReadLine();
+                    Console.Clear();
                 }
             } while (num < p_min || num > p_max); //Check if in range of p_min - p_max.
 
@@ -46,7 +51,10 @@ namespace Syslog_Project.Classes
                 str = Console.ReadLine();
                 if (String.IsNullOrWhiteSpace(str)) //We are not allowing whitespace as inputs.
                 {
-                    Console.WriteLine("Please do not input whitespace.");
+                    Console.Clear();
+                    Console.Write("Please do not input whitespace...\nPress enter to continue...");
+                    Console.ReadLine();
+                    Console.Clear();
                 }
             } while (String.IsNullOrWhiteSpace(str)); //We are not allowing whitespace as inputs.
 

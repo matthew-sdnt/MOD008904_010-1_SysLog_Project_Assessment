@@ -36,6 +36,10 @@ namespace Syslog_Project.Classes
         {
             get { return this.facility; }
         }
+        public string Ip_Address
+        {
+            get { return this.ip_address_received_from; }
+        }
 
         //Constructor
         public Message(string p_type, string p_content, List<string> p_valid_types, string p_ip_address)
@@ -89,7 +93,7 @@ namespace Syslog_Project.Classes
 
         public string Get_Formatted(string p_format, string[] p_severity_name)
         {
-            return string.Format(p_format, this.type, this.priority_value, p_severity_name[this.severity_value], this.severity_value, this.facility);
+            return string.Format(p_format, this.ip_address_received_from, this.Original.Split(' ')[3], this.type, this.priority_value, p_severity_name[this.severity_value], this.severity_value, this.facility, this.date_received);
         }
         public string Get_Date()
         {
@@ -112,7 +116,7 @@ namespace Syslog_Project.Classes
         }
         public static void reset_current_message_colour()
         {
-            Console.ForegroundColor = ConsoleColor.White;
+            Console.ResetColor();
         }
     }
 }

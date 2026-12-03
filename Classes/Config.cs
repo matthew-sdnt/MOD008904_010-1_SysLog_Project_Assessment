@@ -16,7 +16,7 @@ namespace Syslog_Project.Classes
         private int port = 514;
         private string[] severity_name = new string[8] { "Emergency", "Alert", "Critical", "Error", "Warning", "Notice", "Information", "Debug" };
         private int[] severity_colour = new int[8] { 12, 12, 12, 6, 14, 9, 10, 7 };
-        private string format = "Type: {0}, Priority: {1}, Severity: {2}, Facility: {3}";
+        private string format = "Type: {2}, IP Address: {0}, App Name: {1}, Priority: {3}, Severity: {4}, Facility: {5}";
 
         //Properties
         public string Ip_Address
