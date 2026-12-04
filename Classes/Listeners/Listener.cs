@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO.Compression;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -149,6 +150,8 @@ namespace Syslog_Project.Classes.Listeners
             }
             stream.Flush();
             stream.Close();
+
+            ZipFile.CreateFromDirectory("messages", $"{DateTime.Now.ToString("yyyyMMddHHmmssfff")}_messages.zip");
         }
         public List<string> read_messages()
         {
