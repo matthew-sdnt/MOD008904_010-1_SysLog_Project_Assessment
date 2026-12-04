@@ -70,6 +70,7 @@ namespace Syslog_Project.Classes.Listeners
                     Console.SetCursorPosition(target_position.Item1, target_position.Item2);
                     new_message.set_to_current_message_colour(p_severity_colour);
                     Console.WriteLine(new_message.Get_Formatted(p_format, p_severity_name));
+                    Message.reset_current_message_colour();
                     Listener.messages_outputted++;
                     Console.SetCursorPosition(cursor_pos.Item1, cursor_pos.Item2);
                 }

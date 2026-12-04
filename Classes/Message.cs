@@ -116,7 +116,7 @@ namespace Syslog_Project.Classes
         }
         public static void reset_current_message_colour()
         {
-            Console.ResetColor();
+            Console.ForegroundColor = ConsoleColor.Gray;
         }
     }
 }
