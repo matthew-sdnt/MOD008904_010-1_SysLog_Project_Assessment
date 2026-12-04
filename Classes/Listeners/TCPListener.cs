@@ -19,8 +19,6 @@ namespace Syslog_Project.Classes.Listeners
             Message new_message;
             string message;
             (int, int) cursor_pos;
-            running = true;
-            rerun_indicator = false;
 
             try
             {
@@ -29,10 +27,12 @@ namespace Syslog_Project.Classes.Listeners
             }
             catch
             {
-                Console.WriteLine($"Could not set IP to {this.ip_address}, using default.");
-                receiving_tcp_client = new TcpListener(IPAddress.Any, this.port);
-                Console.WriteLine($"{listener_type} Listener is running at {IPAddress.Any}:{this.port}...");
+                Console.WriteLine($"Could not set IP to {this.ip_address}:{this.port}, cannot run the listener as a result, please set the port and IP address to valid options (usually ports under 1024 are reserved for system use).");
+                return;
             }
+
+            running = true;
+            rerun_indicator = false;
 
             listener_start_indicator = "Stop";
 

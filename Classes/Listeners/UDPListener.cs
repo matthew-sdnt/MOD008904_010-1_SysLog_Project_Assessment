@@ -17,8 +17,6 @@ namespace Syslog_Project.Classes.Listeners
         //Behaviours
         public override async Task start_listener(int p_menu_length, string p_format, string[] p_severity_name, int[] p_severity_colour)
         {
-            running = true;
-            rerun_indicator = false;
             IPEndPoint remote_ip_endpoint = new IPEndPoint(IPAddress.Any, 0);
             Message new_message;
             (int, int) cursor_pos;
@@ -30,11 +28,13 @@ namespace Syslog_Project.Classes.Listeners
             }
             catch
             {
-                Console.WriteLine($"Could not set IP to {this.ip_address}, using default.");
-                receiving_udp_client = new UdpClient(new IPEndPoint(IPAddress.Any, this.port));
-                Console.WriteLine($"{listener_type} Listener is running at {IPAddress.Any}:{this.port}...");
+                Console.WriteLine($"Could not set IP to {this.ip_address}:{this.port}, cannot run the listener as a result, please set the port and IP address to valid options (usually ports under 1024 are reserved for system use).");
+                return;
             }
-            
+
+            running = true;
+            rerun_indicator = false;
+
             listener_start_indicator = "Stop";
 
             while (running)

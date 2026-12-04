@@ -60,7 +60,10 @@ namespace Syslog_Project
                         if (!udp_listener.Running)
                         {
                             udp_listener.start_listener(menu.Split('\n').Length, config.Format, config.Severity_Name, config.Severity_Colour);
-                            Console.WriteLine($"{udp_listener.Listener_Type} Listener started.");
+                            if (udp_listener.Running)
+                            {
+                                Console.WriteLine($"{udp_listener.Listener_Type} Listener started.");
+                            }
                             Console.ReadLine();
                         }
                         else
@@ -77,7 +80,10 @@ namespace Syslog_Project
                         if (!tcp_listener.Running)
                         {
                             tcp_listener.start_listener(menu.Split('\n').Length, config.Format, config.Severity_Name, config.Severity_Colour);
-                            Console.WriteLine($"{tcp_listener.Listener_Type} Listener started.");
+                            if (tcp_listener.Running)
+                            {
+                                Console.WriteLine($"{tcp_listener.Listener_Type} Listener started.");
+                            }
                             Console.ReadLine();
                         }
                         else
@@ -94,7 +100,7 @@ namespace Syslog_Project
                         if (udp_listener.Messages.Count > 0)
                         {
                             Listener.display_messages(config.Format, udp_listener.Messages, config.Severity_Name, config.Severity_Colour);
-                            menu_choice = Inputter.input_int("What would you like to do?\n1. Write all new messages of this type to a file.\n2. Delete all messages.\n3. Back\nChoice: ", 1, 3);
+                            menu_choice = Inputter.input_int("What would you like to do?\n1. Write all new messages of this type to program's memory.\n2. Delete all messages.\n3. Back\nChoice: ", 1, 3);
                             switch (menu_choice)
                             {
                                 case 1:
@@ -127,7 +133,7 @@ namespace Syslog_Project
                         if (tcp_listener.Messages.Count > 0)
                         {
                             Listener.display_messages(config.Format, tcp_listener.Messages, config.Severity_Name, config.Severity_Colour);
-                            menu_choice = Inputter.input_int("What would you like to do?\n1. Write all new messages of this type to a file.\n2. Delete all messages.\n3. Back\nChoice: ", 1, 3);
+                            menu_choice = Inputter.input_int("What would you like to do?\n1. Write all new messages of this type to program's memory.\n2. Delete all messages.\n3. Back\nChoice: ", 1, 3);
                             switch (menu_choice)
                             {
                                 case 1:
@@ -214,7 +220,7 @@ namespace Syslog_Project
                         break;
 
                     case 6: // Toggle Real-Time Live Feed (TCP).
-                        menu_choice = Inputter.input_int($"1. {tcp_listener.Live_Feed_Start_Indicator} Live UDP Feed" +
+                        menu_choice = Inputter.input_int($"1. {tcp_listener.Live_Feed_Start_Indicator} Live TCP Feed" +
                             $"\n2. {tcp_listener.IP_Filter_Indicator} IP Address Filter" +
                             $"\n3. {tcp_listener.Severity_Filter_Indicator} Severity Filter\nChoice: ", 1, 4);
 
